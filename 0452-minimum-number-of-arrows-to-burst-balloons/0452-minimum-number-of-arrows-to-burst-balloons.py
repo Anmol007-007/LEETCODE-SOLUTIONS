@@ -1,0 +1,16 @@
+class Solution:
+    def findMinArrowShots(self, points: list[list[int]]) -> int:
+        points.sort(key=lambda x:x[1])
+        x=points[0][1]
+        count=1
+        for i in range(1,len(points)):
+            if points[i][0]<=x<=points[i][1]:
+                continue
+            else:
+                x=points[i][1]
+                count+=1
+        return count
+
+# Synced seamlessly with LeetHub Pro
+# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
