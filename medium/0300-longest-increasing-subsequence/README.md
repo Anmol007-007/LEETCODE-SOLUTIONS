@@ -49,22 +49,21 @@ Output: 1
 ## Solution
 
 **Language:** Python  
-**Runtime:** 1338 ms (beats 17.52%)  
-**Memory:** 19.6 MB (beats 11.60%)  
-**Submitted:** 2027-01-02T04:45:53.564Z  
+**Runtime:** 3 ms (beats 90.77%)  
+**Memory:** 19.8 MB (beats 9.55%)  
+**Submitted:** 2027-01-02T04:52:16.864Z  
 
 ```py
 class Solution:
     def lengthOfLIS(self, nums: list[int]) -> int:
-        if not nums:
-            return 0
-        n=len(nums)
-        dp=[1]*n
-        for i in range(1,n):
-            for j in range(i):
-                if nums[i]>nums[j]:
-                    dp[i]=max(dp[i],dp[j]+1)
-        return max(dp)
+        arr=[]
+        for i in nums:
+            idx= bisect_left(arr,i)
+            if idx==len(arr):
+                arr.append(i)
+            else:
+                arr[idx]=i
+        return len(arr)
 ```
 
 ---
